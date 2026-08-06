@@ -8,5 +8,7 @@ src/app
 !src/
 !src/**
 
+node_modules/**
+
 !dist/
 !dist/**
