@@ -10,3 +10,10 @@ nav:hover{
   border-radius: 14px;
   background-image: linear-gradient(to right, blue, #ff3c3c);
 }
+.drop-menu{
+  display: none;
+}
+
+.drop-bar:hover .drop-menu{
+  display: block;
+}
