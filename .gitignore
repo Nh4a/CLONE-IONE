@@ -3,7 +3,7 @@ src/app
 
 # Keep Git metadata
 !.gitignore
-
+.angular/
 # Keep src and dist folders
 !src/
 !src/**
