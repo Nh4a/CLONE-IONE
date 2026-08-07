@@ -1,6 +1,8 @@
+
 @import 'aos/dist/aos.css';
 @import 'tailwindcss';
-*{
+
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -8,14 +10,19 @@
   scroll-behavior: smooth;
 }
 
-.center{margin:0 auto}
-.body-padding{
+.center {
+  margin: 0 auto;
+}
+
+.body-padding {
   padding-left: 20px;
   padding-right: 20px;
 }
+
 @media screen and (min-width: 768px) {
-  .body-padding{
+  .body-padding {
     padding-left: 0;
     padding-right: 0;
   }
 }
+
