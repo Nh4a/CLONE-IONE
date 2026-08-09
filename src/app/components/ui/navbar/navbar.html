@@ -9,30 +9,30 @@
       <img [src]="appleLogo" class="h-[80%] hidden md:block" alt="logo" />
     </div>
     <div class="w-[50%] lg:w-[75%] h-full flex items-center justify-end">
-      <!--      navigate menu -->
+<!--            navigate menu-->
       <ul class="lg:flex gap-8 w-[70%] mr-4 text-gray-500 hidden">
-        @for (item of catService.getCategories(); track $index){
+        @for (item of cService.categories(); track $index){
 
         <li class="relative nav p-2 drop-bar">
-          {{item.name}}
+          {{item.categoryName}}
           <span
             class="link-hover-style block w-0 h-[2.5px] bg-green-500"
           ></span>
 <!--    drop down menu      -->
-          <article class="absolute right-0 top-[120%] drop-menu">
+          <article class="absolute z-51 right-0 top-[100%] drop-menu">
             <ul
               class="min-w-[200px] h-fit rounded-lg bg-white text-gray-500 font-medium text-start overflow-hidden"
             >
               @for(p of item.products; track $index){
-              <li class="pb-3 px-4 pt-2 hover:bg-gray-400">{{p.name}}</li>
+              <li class="bg-gray-100 pb-3 px-4 pt-2 hover:bg-gray-300">{{p.name}}</li>
               }
             </ul>
           </article>
         </li>
         }
       </ul>
-      <!--  mobile menu-->
-      <button class="block lg:hidden">
+<!--        mobile menu-->
+      <button class="block lg:hidden" (click)="toggleMobileMenu()">
 
       @if(!isMobileMenuOpen()) {
 
@@ -49,6 +49,14 @@
               d="M4 18q-.425 0-.712-.288T3 17t.288-.712T4 16h16q.425 0 .713.288T21 17t-.288.713T20 18zm0-5q-.425 0-.712-.288T3 12t.288-.712T4 11h16q.425 0 .713.288T21 12t-.288.713T20 13zm0-5q-.425 0-.712-.288T3 7t.288-.712T4 6h16q.425 0 .713.288T21 7t-.288.713T20 8z"
             />
           </svg>
+      } @else {
+        <svg xmlns="http://www.w3.org/2000/svg" color="gray"
+             width="42px"
+             height="42px" viewBox="0 0 24 24">
+          <path d="M0 0h24v24H0z" fill="none" />
+          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6.758 17.243L12.001 12m5.243-5.243L12 12m0 0L6.758 6.757M12.001 12l5.243 5.243" />
+        </svg>
+
       }
       </button>
 
@@ -125,28 +133,17 @@
   </div>
 </nav>
 <!--mobile drop down-->
+@if(isMobileMenuOpen()){
 
-<div class="px-4 sticky top-[60px] z-50 bg-white mobile-drop-menu w-full h-fit">
+<div class="px-4 sticky top-[60px] z-51 bg-white mobile-drop-menu w-full h-fit">
   <ul>
-    <li class="py-2 pt-3 text-[12px] text-gray-700">hgfhgfghhgfhf</li>
-  </ul><ul>
-    <li class="py-2 pt-3 text-[12px] text-gray-700">hgfhgfghhgfhf</li>
-  </ul><ul>
-    <li class="py-2 pt-3 text-[12px] text-gray-700">hgfhgfghhgfhf</li>
-  </ul><ul>
-    <li class="py-2 pt-3 text-[12px] text-gray-700">hgfhgfghhgfhf</li>
-  </ul><ul>
-    <li class="py-2 pt-3 text-[12px] text-gray-700">hgfhgfghhgfhf</li>
-  </ul><ul>
-    <li class="py-2 pt-3 text-[12px] text-gray-700">hgfhgfghhgfhf</li>
-  </ul><ul>
-    <li class="py-2 pt-3 text-[12px] text-gray-700">hgfhgfghhgfhf</li>
-  </ul><ul>
-    <li class="py-2 pt-3 text-[12px] text-gray-700">hgfhgfghhgfhf</li>
-  </ul><ul>
-    <li class="py-2 pt-3 text-[12px] text-gray-700">hgfhgfghhgfhf</li>
+    @for(item of cService.categories(); track $index){
+      <li class="py-2 pt-3 text-[12px] text-gray-700">{{ item.categoryName }}</li>
+    }
   </ul>
 </div>
+}
+
 <div
   class="max-w-280 h-[40px] bg-white lg:bg-gray-600 px-4 mx-auto rounded-lg font-medium"
 >

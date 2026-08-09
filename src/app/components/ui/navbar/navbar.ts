@@ -1,10 +1,10 @@
 import { Component, ElementRef, Input, signal, ViewChild } from "@angular/core";
-import { NgOptimizedImage } from '@angular/common';
+import { JsonPipe, NgOptimizedImage } from '@angular/common';
 import { Category } from "../../../services/category";
 
 @Component({
   selector: "app-navbar",
-  imports: [],
+  imports: [JsonPipe],
   templateUrl: `./navbar.html`,
   styleUrl: "./navbar.css",
 })
@@ -15,9 +15,12 @@ export class Navbar {
   isSearching = signal<boolean>(false);
   isMobileMenuOpen = signal<boolean>(false);
 
-  toggleMobileMenu() {
-    this.isMobileMenuOpen.set(!this.isMobileMenuOpen());
+  constructor(protected cService: Category) {}
+
+  async ngOnInit(): Promise<void> {
+    await this.cService.fetchCategories();
   }
+
   toggleSearch() {
     this.isSearching.set(!this.isSearching());
     if (this.isSearching()) {
@@ -27,8 +30,12 @@ export class Navbar {
     }
     console.log(" this.isSearching", this.isSearching());
   }
+
+  toggleMobileMenu() {
+    this.isMobileMenuOpen.set(!this.isMobileMenuOpen());
+  }
+
   stopProg(event: any) {
     event.stopPropagation();
   }
-  constructor(protected catService: Category) {}
 }

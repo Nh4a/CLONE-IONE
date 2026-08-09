@@ -1,10 +1,9 @@
 export type Product = {
-  id: number;
+  p_id: number;
   name: string;
 };
 
 export type typeCategory = {
-  id: number | string;
-  name: string;
+  categoryName: string;
   products: Product[];
 };
