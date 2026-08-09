@@ -1,0 +1,5 @@
+/* Styling is handled with Tailwind utility classes in detail.html.
+   Kept for any future component-scoped overrides. */
+:host {
+  display: block;
+}
