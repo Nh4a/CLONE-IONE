@@ -55,9 +55,9 @@
     Explore the latest Apple products.
   </h1>
   <div class="w-full grid grid-cols-1 md:grid-cols-4 lg:gap-4 gap-2 body-padding">
-    @for (item of latest_product; track item.name) {
+    @for (item of pService.latest(); track item.name) {
       <div class="w-full">
-        <app-card [img_path]="item.img" [name]="item.name" [price]="item.price"></app-card>
+        <app-card [id]="item.id" [img_path]="item.image" [name]="item.name" [price]="item.capacities[0].price"></app-card>
       </div>
     }
   </div>

@@ -1,4 +1,4 @@
-export interface ProductCapacity {
+export type ProductCapacity = {
   id: number;
   capacityGB: number;
   price: number;
@@ -6,7 +6,7 @@ export interface ProductCapacity {
   productId: number;
 }
 
-export interface Product {
+export type Product_type = {
   id: number;
   name: string;
   modelName: string;

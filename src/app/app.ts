@@ -35,6 +35,8 @@ register();
   styleUrl: "./app.css",
 })
 export class App {
+
+
   latest_product = [
     {
       name: "MacBook Neo 13-inch",

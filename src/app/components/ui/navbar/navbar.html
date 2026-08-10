@@ -11,20 +11,26 @@
     <div class="w-[50%] lg:w-[75%] h-full flex items-center justify-end">
 <!--            navigate menu-->
       <ul class="lg:flex gap-8 w-[70%] mr-4 text-gray-500 hidden">
+        <li routerLink="" class="relative nav p-2 drop-bar">
+          Home
+          <span
+            class="link-hover-style block w-0 h-[2.5px] bg-green-500"
+          ></span></li>
         @for (item of cService.categories(); track $index){
 
-        <li class="relative nav p-2 drop-bar">
+<!--          export-->
+        <li [routerLink]="['product', item.id]" class="relative nav p-2 drop-bar">
           {{item.categoryName}}
           <span
             class="link-hover-style block w-0 h-[2.5px] bg-green-500"
           ></span>
 <!--    drop down menu      -->
-          <article class="absolute z-51 right-0 top-[100%] drop-menu">
+          <article  class="absolute z-52 right-0 top-[100%] drop-menu">
             <ul
-              class="min-w-[200px] h-fit rounded-lg bg-white text-gray-500 font-medium text-start overflow-hidden"
+              class="min-w-[200px]  h-fit rounded-lg bg-white text-gray-500 font-medium text-start overflow-hidden"
             >
               @for(p of item.products; track $index){
-              <li class="bg-gray-100 pb-3 px-4 pt-2 hover:bg-gray-300">{{p.name}}</li>
+              <li (click)="stopProg($event)" [routerLink]="['product-detail', p.p_id] " class=" bg-gray-100 pb-3 px-4 pt-2 hover:bg-gray-300">{{ p.name}}</li>
               }
             </ul>
           </article>
@@ -110,6 +116,8 @@
             <input
               class="outline-none py-2"
               #search
+              [(ngModel)]="searchQuery"
+              (ngModelChange)="onSearchChange()"
               (click)="stopProg($event)"
               type="text"
               placeholder="search..."
@@ -121,9 +129,9 @@
             <ul
               class="min-w-[200px] h-fit rounded-lg bg-white text-gray-500 font-medium text-start overflow-hidden"
             >
-              <li class="pb-3 px-4 pt-2 hover:bg-gray-400">hjhgv</li>
-              <li class="pb-3 px-4 pt-2 hover:bg-gray-400">hjhgv</li>
-              <li class="pb-3 px-4 pt-2 hover:bg-gray-400">hjhgv</li>
+              @for (item of searchResults(); track item.id) {
+                <li (click)="stopProg($event)" [routerLink]="['product-detail', item.id]" class="pb-3 px-4 pt-2 hover:bg-gray-400">{{item.name}}</li>
+              }
             </ul>
           </article>
         </div>
@@ -138,7 +146,7 @@
 <div class="px-4 sticky top-[60px] z-51 bg-white mobile-drop-menu w-full h-fit">
   <ul>
     @for(item of cService.categories(); track $index){
-      <li class="py-2 pt-3 text-[12px] text-gray-700">{{ item.categoryName }}</li>
+      <li class="py-2 pt-3 text-[12px] text-gray-700" [routerLink]="['product', item.id]">{{ item.categoryName }}</li>
     }
   </ul>
 </div>

@@ -1,1 +1,126 @@
-<p>detail works!</p>
+@if(pService.detailProduct != null){
+
+<section class="min-h-[400px] bg-white text-[#1d1d1f]">
+<div class="mx-auto max-w-[1100px] px-6 pt-14 pb-24 sm:px-8 lg:px-6">
+
+<!-- Loading -->
+<!-- <div *ngIf="isLoading()" class="flex flex-col items-center justify-center py-32 text-[#6e6e73]">
+      <div class="h-10 w-10 animate-spin rounded-full border-2 border-[#d2d2d7] border-t-[#0071e3]"></div>
+      <p class="mt-4 text-[14px]">Loading product…</p>
+    </div> -->
+
+<!-- <div *ngIf="!isLoading() && error()" class="flex flex-col items-center justify-center py-32 text-center">
+      <p class="text-[16px] font-medium text-red-500">{{ error() }}</p>
+      <p class="mt-2 text-[13px] text-[#6e6e73]">
+        Make sure the API at <code class="rounded bg-[#f5f5f7] px-1.5 py-0.5">http://localhost:5027</code> is running, then refresh.
+      </p>
+    </div> -->
+
+<!-- Content -->
+<ng-container>
+
+<div class="grid gap-14 lg:grid-cols-2 lg:gap-20">
+
+<!-- Image -->
+<div
+  class="flex aspect-square items-center justify-center overflow-hidden rounded-[32px] bg-gradient-to-b from-[#fbfbfd] to-[#f0f0f2] p-10 sm:p-14">
+          <img
+            src="{{pService.detailProduct().image}}"
+            alt="Image"
+            class="h-full w-full object-contain"
+          />
+          <!-- <ng-template #noImage>
+            <div class="flex flex-col items-center gap-2 text-[#a1a1a6]">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.5-4.5a2 2 0 0 1 2.8 0L16 16m-2-2 1.5-1.5a2 2 0 0 1 2.8 0L20 14M4 6h16v12H4V6Z" />
+              </svg>
+              <span class="text-[13px] font-medium">No image available</span>
+            </div>
+          </ng-template> -->
+        </div>
+
+        <!-- Purchase panel -->
+        <div>
+          <span
+            class="inline-block rounded-full bg-[#f5f5f7] px-3 py-1 text-[12px] font-semibold text-[#0071e3]">
+            {{pService.detailProduct().modelName}}
+          </span>
+
+          <h1 class="mt-4 text-[34px] font-semibold tracking-tight sm:text-[40px]">
+            {{pService.detailProduct().name}}
+          </h1>
+
+          <p class="mt-3 text-[15px] leading-relaxed text-[#6e6e73]">
+            {{pService.detailProduct().description}}
+          </p>
+
+          <!-- Capacity -->
+          <div class="mt-9">
+            <p class="text-[13px] font-medium text-[#6e6e73]">Capacity</p>
+            <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              @for (item of pService.detailProduct().capacities; track $index) {
+                <button
+                  type="button"
+                  class="rounded-2xl border px-3 py-3 text-center transition disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                <span class="block text-[14px] font-semibold">
+                  {{item.capacityGB}}
+                </span>
+                  <span class="mt-0.5 block text-[12px] text-[#6e6e73]">
+                  {{item.price}}
+                </span>
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Price + CTA -->
+          <div
+            class="mt-9 w-fit flex items-center justify-between rounded-3xl bg-[#f5f5f7] px-6 py-5"
+          >
+  <!--            <div>-->
+  <!--              <p class="text-[12px] text-[#6e6e73]">Price</p>-->
+  <!--              <p class="text-[26px] font-semibold leading-tight">-->
+  <!--                $1999.99-->
+  <!--              </p>-->
+  <!--              <p class="mt-1 text-[12px]">-->
+  <!--                In stock-->
+  <!--              </p>-->
+  <!--            </div>-->
+            <button
+              type="button"
+              class="rounded-full bg-[#0071e3] px-6 py-3 text-[14px] font-medium text-white transition hover:bg-[#0059b3] disabled:cursor-not-allowed disabled:bg-[#a1a1a6]"
+            >
+              Buy Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TECHNICAL SPECIFICATIONS -->
+      <div class="mt-28 border-t border-[#e5e5e7] pt-16">
+        <h2 class="text-center text-[32px] font-semibold tracking-tight sm:text-[40px]">
+          Technical Specifications
+        </h2>
+
+        <div class="mx-auto mt-14 max-w-[700px] divide-y divide-[#e5e5e7]">
+          <div class="grid gap-3 py-6 sm:grid-cols-[220px_1fr] sm:gap-10">
+            <h3 class="text-[16px] font-semibold">Chip</h3>
+            <p class="text-[14px] leading-relaxed text-[#424245]">Apple 17</p>
+          </div>
+          <div class="grid gap-3 py-6 sm:grid-cols-[220px_1fr] sm:gap-10">
+            <h3 class="text-[16px] font-semibold">Display</h3>
+            <p class="text-[14px] leading-relaxed text-[#424245]">6.7-inch Super Retina XDR display</p>
+          </div>
+          <div class="grid gap-3 py-6 sm:grid-cols-[220px_1fr] sm:gap-10">
+            <h3 class="text-[16px] font-semibold">Camera</h3>
+            <p class="text-[14px] leading-relaxed text-[#424245]">Triple-camera system with 12MP Main, 12MP Ultra Wide, and 12MP Telephoto cameras</p>
+          </div>
+        </div>
+      </div>
+
+    </ng-container>
+
+  </div>
+</section>
+}

@@ -1,867 +1,116 @@
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>iPad | iOne Cambodia</title>
-
-  <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- AOS -->
-  <link
-    rel="stylesheet"
-    href="https://unpkg.com/aos@2.3.4/dist/aos.css"
-  >
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            apple: [
-              "Inter",
-              "-apple-system",
-              "BlinkMacSystemFont",
-              "Segoe UI",
-              "sans-serif"
-            ]
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-      html {
-          scroll-behavior: smooth;
-      }
-
-      body {
-          font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
-          sans-serif;
-      }
-
-      .product-image {
-          transition: transform 0.8s cubic-bezier(.2,.8,.2,1);
-      }
-
-      .product-card:hover .product-image {
-          transform: scale(1.04);
-      }
-
-      .fade-gradient {
-          background:
-                  radial-gradient(
-                          circle at center,
-                          rgba(255,255,255,1) 0%,
-                          rgba(248,248,248,1) 55%,
-                          rgba(238,238,238,1) 100%
-                  );
-      }
-
-      .hero-gradient {
-          background:
-                  radial-gradient(
-                          circle at 50% 35%,
-                          rgba(220,230,255,.8),
-                          transparent 38%
-                  ),
-                  linear-gradient(
-                          180deg,
-                          #fff 0%,
-                          #f8f8fa 100%
-                  );
-      }
-
-      .dark-gradient {
-          background:
-                  radial-gradient(
-                          circle at 50% 30%,
-                          rgba(90,90,110,.45),
-                          transparent 45%
-                  ),
-                  #050505;
-      }
-
-      .blue-gradient {
-          background:
-                  radial-gradient(
-                          circle at 50% 35%,
-                          rgba(150,200,255,.7),
-                          transparent 40%
-                  ),
-                  #eef7ff;
-      }
-
-      .purple-gradient {
-          background:
-                  radial-gradient(
-                          circle at 50% 35%,
-                          rgba(210,180,255,.75),
-                          transparent 40%
-                  ),
-                  #f8f1ff;
-      }
-  </style>
-</head>
-
-<body class="bg-white text-[#1d1d1f]">
-
-
-<!-- ========================================================= -->
-<!-- NAVBAR -->
-<!-- ========================================================= -->
-
-<header
-  class="fixed top-0 z-50 w-full border-b border-black/5 bg-white/85 backdrop-blur-xl"
->
-  <div
-    class="mx-auto flex h-[64px] max-w-[1200px] items-center justify-between px-5"
-  >
-
-    <!-- Logo -->
-    <a
-      href="#"
-      class="text-[22px] font-semibold tracking-tight"
-    >
-      iOne
-    </a>
-
-    <!-- Desktop nav -->
-    <nav class="hidden items-center gap-8 md:flex">
-
-      <a
-        href="#ipad"
-        class="text-[14px] text-gray-600 transition hover:text-black"
-      >
-        iPad
-      </a>
-
-      <a
-        href="#products"
-        class="text-[14px] text-gray-600 transition hover:text-black"
-      >
-        Products
-      </a>
-
-      <a
-        href="#accessories"
-        class="text-[14px] text-gray-600 transition hover:text-black"
-      >
-        Accessories
-      </a>
-
-      <a
-        href="#contact"
-        class="text-[14px] text-gray-600 transition hover:text-black"
-      >
-        Contact
-      </a>
-
-    </nav>
-
-    <!-- Right -->
-    <div class="flex items-center gap-4">
-
-      <button
-        class="rounded-full bg-black px-5 py-2 text-[13px] font-medium text-white transition hover:bg-gray-800"
-      >
-        Shop
-      </button>
-
-      <button
-        id="mobileMenuButton"
-        class="md:hidden"
-      >
-        ☰
-      </button>
-
-    </div>
-
-  </div>
-
-
-  <!-- Mobile menu -->
-
-  <div
-    id="mobileMenu"
-    class="hidden border-t border-black/5 bg-white px-6 py-6 md:hidden"
-  >
-
-    <div class="flex flex-col gap-5">
-
-      <a href="#ipad">iPad</a>
-      <a href="#products">Products</a>
-      <a href="#accessories">Accessories</a>
-      <a href="#contact">Contact</a>
-
-    </div>
-
-  </div>
-
-</header>
-
-
-<main id="ipad">
-
-
+<script src="../../app.routes.ts"></script>
+<main class="max-w-[1120px] px-4 m-auto">
   <!-- ========================================================= -->
   <!-- HERO -->
   <!-- ========================================================= -->
-
   <section
-    class="hero-gradient flex min-h-screen items-center overflow-hidden pt-16"
+    class="flex flex-col min-h-screen items-center overflow-hidden pt-16"
   >
+    <span class="p-2 py-1 rounded font-medium bg-gray-200">Apple iPad</span>
 
-    <div
-      class="mx-auto w-full max-w-[1200px] px-6 py-24 text-center"
-    >
+    <p class="text-center font-semibold text-gray-500 mt-3 text-[28px]">
+      Touch, draw, and type on one magical device.
+    </p>
+    <h1 class="text-center text-gray-500 mt-3 text-[32px] font-bold">
+      Find the right iPad ProiPad AiriPadiPad mini for you.
+    </h1>
 
-      <div data-aos="fade-up">
-
-        <p
-          class="mb-5 text-[13px] font-semibold uppercase tracking-[.25em] text-gray-500"
-        >
-          Apple iPad
-        </p>
-
-        <h1
-          class="mx-auto max-w-[950px] text-5xl font-semibold leading-[1.05] tracking-[-.04em] sm:text-6xl md:text-7xl lg:text-[82px]"
-        >
-          Touch, draw, and type
-          <br>
-          on one magical device.
-        </h1>
-
-      </div>
-
-
-      <p
-        data-aos="fade-up"
-        data-aos-delay="120"
-        class="mx-auto mt-8 max-w-[620px] text-[17px] leading-7 text-gray-500"
-      >
-        Find the right iPad for you.
-        Explore the iPad lineup and discover the perfect
-        device for work, creativity, entertainment, and everyday life.
-      </p>
-
-
-      <!-- Hero device -->
-
-      <div
-        data-aos="zoom-in"
-        data-aos-delay="250"
-        class="mx-auto mt-16 max-w-[900px]"
-      >
-
-        <div
-          class="relative mx-auto aspect-[16/9] overflow-hidden rounded-[28px] border-[8px] border-[#202020] bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 shadow-2xl"
-        >
-
-          <!-- camera -->
-          <div
-            class="absolute left-1/2 top-2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-black"
-          ></div>
-
-          <div
-            class="absolute inset-0 flex items-center justify-center"
-          >
-
-            <div>
-
-              <div
-                class="text-5xl font-semibold tracking-tight text-gray-800 sm:text-7xl md:text-8xl"
-              >
-                iPad
-              </div>
-
-              <p
-                class="mt-3 text-sm text-gray-500 sm:text-base"
-              >
-                Think different. Create more.
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <p
-        data-aos="fade-up"
-        data-aos-delay="350"
-        class="mx-auto mt-10 max-w-[600px] text-sm leading-6 text-gray-500"
-      >
-        Discover the whole Apple iPad lineup at iOne
-        and experience them firsthand in our premium stores.
-      </p>
-
-    </div>
-
+    <img
+      src="{{pService.productHero()}}"
+      alt=""
+    />
+    <p class="text-center w-[50%] font-medium text-gray-400">
+      Discover the whole Apple iPad lineup at iOne and experience them firsthand
+      in our premium stores. We have been an Apple Authorized Reseller for two
+      decades in Cambodia. iOne – The One You Trust!
+    </p>
+    <div class="w-full h-full bg-red-500"></div>
+    <hr />
   </section>
-
 
   <!-- ========================================================= -->
   <!-- PRODUCT INTRO -->
   <!-- ========================================================= -->
-
-  <section class="bg-white px-6 py-24">
-
+  <!--card -->
+  <section class=" mb-2">
     <div class="mx-auto max-w-[1200px]">
+      @for(item of pService.groupProductByCate().productsWithOneCategory; track $index){
+        <article class="overflow-hidden border-b border-gray-300">
+          <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-10 sm:px-10 lg:grid-cols-2 lg:gap-20 lg:px-20 lg:py-28">
+
+            <!-- Product Image -->
+            <div
+              data-aos="fade-right"
+              class="flex items-center justify-center"
+            >
+              <img
+                src="{{item.image}}"
+                alt="iPad Pro 13-inch"
+                class="full max-w-xl object-contain transition duration-700 hover:scale-[1.03]"
+              />
+            </div>
+
+            <!-- Content -->
+            <div
+              data-aos="fade-left"
+              class="text-center lg:text-left"
+            >
+              <!-- Product Name -->
+              <h3
+                class="text-5xl font-semibold tracking-[-0.04em] text-gray-900 sm:text-6xl lg:text-7xl"
+              >
+                {{item.name}}
+              </h3>
+
+              <!-- Description -->
+
+              <!-- Price -->
+              <div class="mt-6">
+                <p class="text-2xl font-semibold tracking-tight text-gray-700">
+                  $ {{item.capacities[0].price}}
+                </p>
+
+
+              </div>
+              <!-- Button -->
+              <div [routerLink]="['product-detail', item.id]" class="mt-8 flex justify-center lg:justify-start">
+                <button
+
+                  class="rounded-full border text-blue-500  border-[#0071e3] px-7 py-3 text-sm font-medium  transition-all duration-300 hover:-translate-y-0.5  hover:shadow-lg hover:shadow-blue-500/20"
+                >
+                  Learn more
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+      }
+
+
 
       <div
-        data-aos="fade-up"
-        class="mb-16"
+        data-aos="fade-left"
+        class="text-center lg:text-left"
       >
-
-        <p
-          class="text-[13px] font-semibold uppercase tracking-[.2em] text-gray-400"
-        >
-          iPad lineup
-        </p>
-
-        <h2
-          class="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl"
-        >
-          Find the right iPad
-          <br class="hidden sm:block">
-          for you.
-        </h2>
 
       </div>
 
 
-      <!-- ===================================================== -->
-      <!-- IPAD PRO 11 -->
-      <!-- ===================================================== -->
-
-      <article
-        id="products"
-        class="product-card mb-8 overflow-hidden rounded-[32px] bg-black text-white"
-      >
-
-        <div
-          class="grid min-h-[600px] items-center lg:grid-cols-2"
-        >
-
-          <div
-            data-aos="fade-right"
-            class="order-2 px-8 py-16 sm:px-14 lg:order-1 lg:px-20"
-          >
-
-            <p class="text-sm text-gray-400">
-              iPad Pro 11-inch
-            </p>
-
-            <h3
-              class="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl"
-            >
-              M5
-            </h3>
-
-            <p
-              class="mt-5 max-w-md text-lg leading-7 text-gray-400"
-            >
-              Ultimate iPad experience.
-            </p>
-
-            <button
-              class="mt-8 rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition hover:bg-gray-200"
-            >
-              Learn more
-            </button>
-
-          </div>
-
-
-          <div
-            data-aos="fade-left"
-            class="dark-gradient order-1 flex min-h-[450px] items-center justify-center overflow-hidden lg:order-2"
-          >
-
-            <div
-              class="product-image relative aspect-[4/3] w-[80%] max-w-[600px] overflow-hidden rounded-[24px] border-[7px] border-[#2c2c2c] bg-gradient-to-br from-gray-800 via-gray-900 to-black shadow-2xl"
-            >
-
-              <div
-                class="absolute inset-0 bg-[radial-gradient(circle_at_35%_35%,rgba(255,255,255,.15),transparent_20%),radial-gradient(circle_at_70%_70%,rgba(100,100,255,.25),transparent_30%)]"
-              ></div>
-
-              <div
-                class="relative flex h-full items-center justify-center"
-              >
-
-              <span
-                class="text-5xl font-semibold text-white sm:text-7xl"
-              >
-                iPad Pro
-              </span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </article>
-
-
-      <!-- ===================================================== -->
-      <!-- IPAD PRO 13 -->
-      <!-- ===================================================== -->
-
-      <article
-        class="product-card mb-8 overflow-hidden rounded-[32px] bg-[#f5f5f7]"
-      >
-
-        <div
-          class="grid min-h-[600px] items-center lg:grid-cols-2"
-        >
-
-          <div
-            data-aos="fade-right"
-            class="flex min-h-[450px] items-center justify-center overflow-hidden"
-          >
-
-            <div
-              class="product-image relative aspect-[4/3] w-[80%] max-w-[600px] overflow-hidden rounded-[24px] border-[7px] border-gray-800 bg-gradient-to-br from-gray-200 via-gray-300 to-gray-100 shadow-2xl"
-            >
-
-              <div
-                class="absolute inset-0 bg-[radial-gradient(circle_at_35%_30%,rgba(255,255,255,.9),transparent_25%)]"
-              ></div>
-
-              <div
-                class="relative flex h-full items-center justify-center"
-              >
-
-              <span
-                class="text-4xl font-semibold text-gray-700 sm:text-6xl"
-              >
-                iPad Pro
-              </span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-
-          <div
-            data-aos="fade-left"
-            class="px-8 py-16 sm:px-14 lg:px-20"
-          >
-
-            <p class="text-sm text-gray-500">
-              iPad Pro 13-inch
-            </p>
-
-            <h3
-              class="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl"
-            >
-              M5
-            </h3>
-
-            <p
-              class="mt-5 max-w-md text-lg leading-7 text-gray-500"
-            >
-              The ultimate iPad experience.
-            </p>
-
-            <button
-              class="mt-8 rounded-full bg-[#0071e3] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#0067ce]"
-            >
-              Learn more
-            </button>
-
-          </div>
-
-        </div>
-
-      </article>
-
-
-      <!-- ===================================================== -->
-      <!-- IPAD AIR -->
-      <!-- ===================================================== -->
-
-      <article
-        class="product-card mb-8 overflow-hidden rounded-[32px] bg-[#eef7ff]"
-      >
-
-        <div
-          class="grid min-h-[600px] items-center lg:grid-cols-2"
-        >
-
-          <div
-            data-aos="fade-right"
-            class="order-2 px-8 py-16 sm:px-14 lg:order-1 lg:px-20"
-          >
-
-            <p class="text-sm text-gray-500">
-              iPad Air 11-inch
-            </p>
-
-            <h3
-              class="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl"
-            >
-              M4
-            </h3>
-
-            <p
-              class="mt-5 max-w-md text-lg leading-7 text-gray-500"
-            >
-              Now supercharged by M4.
-            </p>
-
-            <button
-              class="mt-8 rounded-full bg-[#0071e3] px-6 py-3 text-sm font-medium text-white"
-            >
-              Learn more
-            </button>
-
-          </div>
-
-
-          <div
-            data-aos="fade-left"
-            class="blue-gradient order-1 flex min-h-[450px] items-center justify-center overflow-hidden lg:order-2"
-          >
-
-            <div
-              class="product-image relative aspect-[4/3] w-[78%] max-w-[560px] overflow-hidden rounded-[24px] border-[7px] border-gray-800 bg-gradient-to-br from-blue-300 via-purple-200 to-pink-100 shadow-2xl"
-            >
-
-              <div
-                class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,.8),transparent_25%)]"
-              ></div>
-
-              <div
-                class="relative flex h-full items-center justify-center"
-              >
-
-              <span
-                class="text-5xl font-semibold text-gray-800 sm:text-7xl"
-              >
-                Air
-              </span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </article>
-
-
-      <!-- ===================================================== -->
-      <!-- IPAD -->
-      <!-- ===================================================== -->
-
-      <article
-        class="product-card mb-8 overflow-hidden rounded-[32px] bg-[#f7f7f7]"
-      >
-
-        <div
-          class="grid min-h-[600px] items-center lg:grid-cols-2"
-        >
-
-          <div
-            data-aos="fade-right"
-            class="flex min-h-[450px] items-center justify-center overflow-hidden"
-          >
-
-            <div
-              class="product-image relative aspect-[4/3] w-[78%] max-w-[560px] overflow-hidden rounded-[24px] border-[7px] border-gray-800 bg-gradient-to-br from-blue-200 via-cyan-100 to-white shadow-2xl"
-            >
-
-              <div
-                class="relative flex h-full items-center justify-center"
-              >
-
-              <span
-                class="text-5xl font-semibold text-gray-700 sm:text-7xl"
-              >
-                iPad
-              </span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-
-          <div
-            data-aos="fade-left"
-            class="px-8 py-16 sm:px-14 lg:px-20"
-          >
-
-            <p class="text-sm text-gray-500">
-              iPad
-            </p>
-
-            <h3
-              class="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl"
-            >
-              A16
-            </h3>
-
-            <p
-              class="mt-5 max-w-md text-lg leading-7 text-gray-500"
-            >
-              Superfast A16 chip.
-            </p>
-
-            <button
-              class="mt-8 rounded-full bg-[#0071e3] px-6 py-3 text-sm font-medium text-white"
-            >
-              Learn more
-            </button>
-
-          </div>
-
-        </div>
-
-      </article>
-
-
-      <!-- ===================================================== -->
-      <!-- IPAD MINI -->
-      <!-- ===================================================== -->
-
-      <article
-        class="product-card overflow-hidden rounded-[32px] bg-[#f7f1ff]"
-      >
-
-        <div
-          class="grid min-h-[600px] items-center lg:grid-cols-2"
-        >
-
-          <div
-            data-aos="fade-right"
-            class="order-2 px-8 py-16 sm:px-14 lg:order-1 lg:px-20"
-          >
-
-            <p class="text-sm text-gray-500">
-              iPad mini
-            </p>
-
-            <h3
-              class="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl"
-            >
-              A17 Pro
-            </h3>
-
-            <p
-              class="mt-5 max-w-md text-lg leading-7 text-gray-500"
-            >
-              Built for Apple Intelligence.
-            </p>
-
-            <button
-              class="mt-8 rounded-full bg-[#0071e3] px-6 py-3 text-sm font-medium text-white"
-            >
-              Learn more
-            </button>
-
-          </div>
-
-
-          <div
-            data-aos="zoom-in"
-            class="purple-gradient order-1 flex min-h-[450px] items-center justify-center overflow-hidden lg:order-2"
-          >
-
-            <div
-              class="product-image relative aspect-[3/4] w-[220px] overflow-hidden rounded-[28px] border-[7px] border-gray-800 bg-gradient-to-br from-purple-300 via-purple-200 to-pink-100 shadow-2xl"
-            >
-
-              <div
-                class="relative flex h-full items-center justify-center"
-              >
-
-              <span
-                class="text-3xl font-semibold text-gray-800"
-              >
-                mini
-              </span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </article>
-
     </div>
-
   </section>
-
 
   <!-- ========================================================= -->
   <!-- ACCESSORIES -->
   <!-- ========================================================= -->
 
-  <section
-    id="accessories"
-    class="bg-[#f5f5f7] px-6 py-28"
-  >
-
-    <div
-      class="mx-auto grid max-w-[1200px] items-center gap-16 lg:grid-cols-2"
-    >
-
-      <div data-aos="fade-right">
-
-        <p
-          class="text-[13px] font-semibold uppercase tracking-[.2em] text-gray-400"
-        >
-          Accessories
-        </p>
-
-        <h2
-          class="mt-5 text-4xl font-semibold tracking-tight sm:text-6xl"
-        >
-          Find your matching
-          <br>
-          iPad accessories.
-        </h2>
-
-        <p
-          class="mt-7 max-w-[500px] text-lg leading-7 text-gray-500"
-        >
-          Large selection of quality accessories
-          from reputable brands.
-        </p>
-
-        <button
-          class="mt-8 rounded-full bg-black px-7 py-3.5 text-sm font-medium text-white"
-        >
-          Explore accessories
-        </button>
-
-      </div>
-
-
-      <!-- Accessories visual -->
-
-      <div
-        data-aos="fade-left"
-        class="grid grid-cols-2 gap-5"
-      >
-
-        <!-- Pencil -->
-
-        <div
-          class="rounded-[28px] bg-white p-6 shadow-sm"
-        >
-
-          <div
-            class="flex h-[250px] items-center justify-center rounded-2xl bg-[#f5f5f7]"
-          >
-
-            <div
-              class="h-[190px] w-[14px] rotate-[25deg] rounded-full bg-white shadow-xl"
-            ></div>
-
-          </div>
-
-          <h3 class="mt-5 text-lg font-semibold">
-            Apple Pencil
-          </h3>
-
-          <p class="mt-2 text-sm text-gray-500">
-            Create without limits.
-          </p>
-
-        </div>
-
-
-        <!-- Keyboard -->
-
-        <div
-          class="rounded-[28px] bg-white p-6 shadow-sm"
-        >
-
-          <div
-            class="flex h-[250px] items-center justify-center rounded-2xl bg-[#f5f5f7]"
-          >
-
-            <div
-              class="w-[190px] rounded-xl bg-gray-800 p-3"
-            >
-
-              <div
-                class="grid grid-cols-6 gap-1"
-              >
-
-                <span class="h-5 rounded bg-gray-500"></span>
-                <span class="h-5 rounded bg-gray-500"></span>
-                <span class="h-5 rounded bg-gray-500"></span>
-                <span class="h-5 rounded bg-gray-500"></span>
-                <span class="h-5 rounded bg-gray-500"></span>
-                <span class="h-5 rounded bg-gray-500"></span>
-
-                <span class="h-5 rounded bg-gray-500"></span>
-                <span class="h-5 rounded bg-gray-500"></span>
-                <span class="h-5 rounded bg-gray-500"></span>
-                <span class="h-5 rounded bg-gray-500"></span>
-                <span class="h-5 rounded bg-gray-500"></span>
-                <span class="h-5 rounded bg-gray-500"></span>
-
-                <span class="col-span-2 h-5 rounded bg-gray-500"></span>
-                <span class="col-span-4 h-5 rounded bg-gray-500"></span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <h3 class="mt-5 text-lg font-semibold">
-            Magic Keyboard
-          </h3>
-
-          <p class="mt-2 text-sm text-gray-500">
-            Type and create.
-          </p>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
   <!-- ========================================================= -->
   <!-- STORE / COMPANY -->
   <!-- ========================================================= -->
 
-  <section
-    class="bg-white px-6 py-28"
-  >
-
+  <section class="bg-white px-6 py-28">
     <div class="mx-auto max-w-[900px] text-center">
-
       <p
         data-aos="fade-up"
         class="text-[13px] font-semibold uppercase tracking-[.2em] text-gray-400"
@@ -875,7 +124,7 @@
         class="mt-5 text-4xl font-semibold tracking-tight sm:text-6xl"
       >
         Experience iPad
-        <br>
+        <br />
         firsthand.
       </h2>
 
@@ -884,9 +133,8 @@
         data-aos-delay="200"
         class="mx-auto mt-7 max-w-[650px] text-lg leading-8 text-gray-500"
       >
-        Discover the Apple iPad lineup at iOne
-        and experience the products firsthand
-        in our premium stores.
+        Discover the Apple iPad lineup at iOne and experience the products
+        firsthand in our premium stores.
       </p>
 
       <div
@@ -894,7 +142,6 @@
         data-aos-delay="300"
         class="mt-9 flex justify-center gap-4"
       >
-
         <button
           class="rounded-full bg-[#0071e3] px-7 py-3.5 text-sm font-medium text-white"
         >
@@ -906,218 +153,11 @@
         >
           Contact us
         </button>
-
       </div>
-
     </div>
-
   </section>
-
-
 </main>
-
 
 <!-- ========================================================= -->
 <!-- FOOTER -->
 <!-- ========================================================= -->
-
-<footer
-  id="contact"
-  class="bg-[#f5f5f7] px-6 py-16"
->
-
-  <div class="mx-auto max-w-[1200px]">
-
-    <div
-      class="grid gap-12 border-b border-gray-300 pb-12 sm:grid-cols-2 lg:grid-cols-4"
-    >
-
-      <!-- Brand -->
-
-      <div>
-
-        <h3 class="text-xl font-semibold">
-          iOne
-        </h3>
-
-        <p
-          class="mt-4 max-w-[250px] text-sm leading-6 text-gray-500"
-        >
-          Apple Authorized Reseller in Cambodia.
-          The One You Trust.
-        </p>
-
-      </div>
-
-
-      <!-- Apple products -->
-
-      <div>
-
-        <h4 class="text-sm font-semibold">
-          Apple Products
-        </h4>
-
-        <div
-          class="mt-5 flex flex-col gap-3 text-sm text-gray-500"
-        >
-
-          <a href="#" class="hover:text-black">
-            Mac
-          </a>
-
-          <a href="#ipad" class="hover:text-black">
-            iPad
-          </a>
-
-          <a href="#" class="hover:text-black">
-            iPhone
-          </a>
-
-          <a href="#" class="hover:text-black">
-            Watch
-          </a>
-
-        </div>
-
-      </div>
-
-
-      <!-- Services -->
-
-      <div>
-
-        <h4 class="text-sm font-semibold">
-          Our Services
-        </h4>
-
-        <div
-          class="mt-5 flex flex-col gap-3 text-sm text-gray-500"
-        >
-
-          <a href="#">
-            Service Center
-          </a>
-
-          <a href="#">
-            Trade-In
-          </a>
-
-          <a href="#">
-            Easy Payment
-          </a>
-
-          <a href="#">
-            Workshops
-          </a>
-
-        </div>
-
-      </div>
-
-
-      <!-- Contact -->
-
-      <div>
-
-        <h4 class="text-sm font-semibold">
-          Get in Touch
-        </h4>
-
-        <div
-          class="mt-5 flex flex-col gap-3 text-sm leading-6 text-gray-500"
-        >
-
-          <p>
-            iOne Sothearos
-          </p>
-
-          <p>
-            023 99 31 81
-          </p>
-
-          <p>
-            iOne Sen Sok
-          </p>
-
-          <p>
-            023 99 31 61
-          </p>
-
-          <p>
-            information@ione2u.com
-          </p>
-
-        </div>
-
-      </div>
-
-    </div>
-
-
-    <div
-      class="flex flex-col justify-between gap-4 pt-8 text-xs text-gray-500 sm:flex-row"
-    >
-
-      <p>
-        © 2026 iOne Co., Ltd. All Rights Reserved.
-      </p>
-
-      <div class="flex gap-6">
-
-        <a href="#">
-          Privacy Policy
-        </a>
-
-        <a href="#">
-          Terms
-        </a>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</footer>
-
-
-<!-- ========================================================= -->
-<!-- AOS -->
-<!-- ========================================================= -->
-
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-
-<script>
-
-  AOS.init({
-    duration: 900,
-    easing: "ease-out-cubic",
-    once: true,
-    offset: 80
-  });
-
-</script>
-
-
-<!-- ========================================================= -->
-<!-- MOBILE MENU -->
-<!-- ========================================================= -->
-
-<script>
-
-  const button =
-    document.getElementById("mobileMenuButton");
-
-  const menu =
-    document.getElementById("mobileMenu");
-
-  button.addEventListener("click", () => {
-    menu.classList.toggle("hidden");
-  });
-
-</script>
-
-</body>
-</html>
-```

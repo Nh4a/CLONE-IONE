@@ -96,6 +96,7 @@ export class Category {
       this.isLoadCategories.set(false);
     }
   }
+
   public getCategories(): typeCategory[] {
     return this.categories();
   }

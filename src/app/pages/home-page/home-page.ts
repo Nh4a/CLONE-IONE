@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from "@angular/core";
 import { Card } from '../../components/ui/card1/card';
 import { CardLarg } from '../../components/ui/card-larg/card-larg';
 import { CardLargRevers } from '../../components/ui/card-larg-revers/card-larg-revers';
@@ -8,6 +8,7 @@ import { LocationCard } from '../../components/ui/location-card/location-card';
 import { PerfectAccessoriesCard } from '../../components/ui/perfect-accessories-card/perfect-accessories-card';
 import { register } from "swiper/element/bundle";
 import { CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
+import { ProductService } from "../../services/product";
 register();
 @Component({
   selector: "app-home-page",
@@ -24,7 +25,12 @@ register();
   templateUrl: "./home-page.html",
   styleUrl: "./home-page.css",
 })
-export class HomePage {
+export class HomePage implements OnInit {
+  constructor(protected pService : ProductService) {
+  }
+  async ngOnInit() {
+    await this.pService.fetchProduct();
+  }
   latest_product = [
     {
       name: "MacBook Neo 13-inch",

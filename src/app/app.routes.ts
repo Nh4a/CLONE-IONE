@@ -1,7 +1,20 @@
 import { Routes } from '@angular/router';
-import { Detail } from './pages/detail/detail';
+
+import { HomePage } from "./pages/home-page/home-page";
+import { Detail } from "./components/pages/detail/detail";
 
 export const routes: Routes = [
-  { path: 'product/:id', component: Detail },
-  { path: '', redirectTo: 'product/3', pathMatch: 'full' },
+  {
+    path: "",
+    component: HomePage,
+  },
+  {
+    path: "product/:cate-id",
+    loadComponent: () =>
+      import("./pages/product-page/product-page").then((m) => m.ProductPage),
+  },
+  {
+    path: "product-detail/:id",
+    component: Detail,
+  },
 ];
